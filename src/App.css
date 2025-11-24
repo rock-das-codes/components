@@ -1,0 +1,136 @@
+.hero-title {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: -0.02em;
+}
+
+.app-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+}
+
+.absolute-ellipse-glow {
+  position: absolute;
+  /* Positions the center of the glow in the middle of the parent container */
+  top: 50%;
+  left: 50%;
+  /* Makes the ellipse large enough to cover the entire grid */
+  width: 150%;
+  height: 150%;
+  /* Centers the element based on its own size */
+  transform: translate(-50%, -50%);
+
+  /* --- KEY RULE: Defines the elliptical, soft glow using a radial gradient --- */
+  background: radial-gradient(
+      /* Creates an elliptical shape radiating from the center */
+      ellipse at center,
+      /* The color of the glow (e.g., translucent purple) */
+      rgba(139, 92, 246, 0.3) 0%,
+      /* Fades to transparent at 65% distance */
+      transparent 65%);
+  /* Softens the edges of the gradient */
+  filter: blur(60px);
+  /* Ensures it stays behind the testimonial cards */
+  z-index: 0;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+  max-width: 600px;
+  margin-bottom: var(--spacing-md);
+}
+
+.container {
+
+  margin: 0 auto;
+  padding: 0 var(--spacing-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  backdrop-filter: blur(12px);
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+}
+
+.cta-button {
+  background: var(--gradient-primary);
+  color: white;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: var(--radius-lg);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease;
+  box-shadow: 0 4px 15px rgba(100, 108, 255, 0.3);
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(100, 108, 255, 0.5);
+}
+
+.cta-button:active {
+  transform: translateY(0);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-md);
+  width: 100%;
+  max-width: 1000px;
+  margin-top: var(--spacing-lg);
+}
+
+.feature-card {
+  padding: var(--spacing-md);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-primary);
+}
+
+.feature-icon {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-sm);
+  display: block;
+}
+
+.feature-title {
+  font-size: 1.25rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.feature-desc {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.floating {
+  animation: float 6s ease-in-out infinite;
+}
